@@ -79,7 +79,43 @@ d.onclick=()=>{current=c.messages;render()};
 h.appendChild(d);
 });
 }
-function sendMessage(){
+
+async function sendMessage(){
+  const input = document.getElementById("question");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("welcome")?.remove();
+
+  current.push({role:"user", text});
+  render();
+  input.value = "";
+
+  const loading = {role:"bot", text:"Cloud.ai denkt nach ..."};
+  current.push(loading);
+  render();
+
+  try {
+    const response = await fetch("/api/chat", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:text})
+    });
+
+    const data = await response.json();
+
+    loading.text = response.ok
+      ? data.answer
+      : "Fehler: " + (data.error || "KI nicht erreichbar.");
+
+  } catch (error) {
+    loading.text = "Cloud.ai ist momentan nicht erreichbar.";
+  }
+
+  render();
+}
+
 const input=document.getElementById("question");
 const text=input.value.trim();
 if(!text)return;
