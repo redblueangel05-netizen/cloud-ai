@@ -2,117 +2,99 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cloud.ai – Dein KI-Assistent</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #07152f, #102c50);
-      color: #e5eaf2;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      padding: 22px 30px;
-      border-bottom: 1px solid #53677f;
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-    header span { color: #aebdce; }
-    main {
-      width: min(760px, 92%);
-      margin: 70px auto;
-      flex: 1;
-      text-align: center;
-    }
-    h1 { font-size: 38px; }
-    .subtitle { color: #b7c5d6; }
-    #chat {
-      margin-top: 35px;
-      text-align: left;
-    }
-    .message {
-      background: #193657;
-      border: 1px solid #526b87;
-      border-radius: 14px;
-      padding: 15px;
-      margin: 12px 0;
-      white-space: pre-wrap;
-    }
-    .input-area {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    input {
-      flex: 1;
-      min-width: 0;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid #8193a9;
-      background: #10233d;
-      color: white;
-      font-size: 16px;
-    }
-    button {
-      padding: 15px 22px;
-      border: 0;
-      border-radius: 12px;
-      background: #b8c5d5;
-      color: #10233d;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #9eafc3;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud.ai</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091426;color:#edf3fc;font-family:Arial,sans-serif;display:flex;height:100vh}
+aside{width:250px;background:#07101f;padding:22px;border-right:1px solid #26364d;display:flex;flex-direction:column}
+.logo{font-size:27px;font-weight:bold;margin-bottom:30px}
+.logo span{color:#91a9c7}
+.new{background:#1b304a;color:white;border:1px solid #526985;padding:13px;border-radius:12px;cursor:pointer}
+#history{margin-top:22px;overflow:auto}
+.history-item{padding:12px;border-radius:9px;cursor:pointer;color:#bdcbe0;font-size:14px}
+.history-item:hover{background:#192b42}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:20px 28px;border-bottom:1px solid #26364d;font-weight:bold}
+#chat{flex:1;overflow:auto;padding:25px max(20px,calc((100% - 780px)/2))}
+.welcome{text-align:center;margin-top:12vh}
+.welcome h1{font-size:36px}
+.welcome p{color:#a7b8ce}
+.message{padding:17px;margin:14px 0;border-radius:15px;line-height:1.6;white-space:pre-wrap}
+.user{background:#203b5a;margin-left:12%}
+.bot{background:#14263e;margin-right:12%}
+.bottom{padding:18px 20px 25px;max-width:850px;width:100%;margin:auto}
+.inputbox{display:flex;gap:10px;background:#14263e;border:1px solid #526985;padding:9px;border-radius:17px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font-size:16px}
+button{border:0;border-radius:11px;background:#b8c9dd;color:#102039;padding:12px 18px;font-weight:bold;cursor:pointer}
+.small{text-align:center;color:#8395ae;font-size:11px;margin-top:12px}
+@media(max-width:650px){aside{width:75px;padding:12px}.logo{font-size:19px}.new{font-size:0}.new:after{content:"+";font-size:22px}#history{display:none}.welcome h1{font-size:27px}}
+</style>
 </head>
 <body>
-  <header>☁ Cloud<span>.ai</span></header>
-  <main>
-    <h1>Willkommen bei Cloud.ai</h1>
-    <p class="subtitle">Dein persönlicher KI-Assistent.</p>
-    <div id="chat">
-      <div class="message">
-        Hallo! Ich bin Cloud.ai. Was möchtest du wissen?
-      </div>
-    </div>
-    <div class="input-area">
-      <input id="question" placeholder="Schreibe deine Nachricht ...">
-      <button onclick="sendMessage()">Senden</button>
-    </div>
-  </main>
-  <footer>Cloud.ai – Deine Ideen. Deine Möglichkeiten.</footer>
-  <script>
-    function sendMessage() {
-      const input = document.getElementById("question");
-      const chat = document.getElementById("chat");
-      const question = input.value.trim();
-
-      if (!question) return;
-
-      const message = document.createElement("div");
-      message.className = "message";
-      message.textContent = "Du: " + question;
-      chat.appendChild(message);
-
-      const answer = document.createElement("div");
-      answer.className = "message";
-      answer.textContent =
-        "Danke für deine Nachricht! Die KI-Verbindung wird als nächstes eingerichtet.";
-      chat.appendChild(answer);
-
-      input.value = "";
-    }
-  </script>
+<aside>
+<div class="logo">☁ Cloud<span>.ai</span></div>
+<button class="new" onclick="newChat()">+ Neuer Chat</button>
+<div id="history"></div>
+</aside>
+<main>
+<header>Cloud.ai <span style="color:#91a9c7;font-weight:normal">· Dein KI-Assistent</span></header>
+<div id="chat">
+<div class="welcome" id="welcome">
+<h1>Was kann ich für dich tun?</h1>
+<p>Deine KI. Deine Möglichkeiten.</p>
+</div>
+</div>
+<div class="bottom">
+<div class="inputbox">
+<input id="question" placeholder="Nachricht an Cloud.ai schreiben..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">Senden</button>
+</div>
+<div class="small">Cloud.ai kann Fehler machen. Überprüfe wichtige Informationen.</div>
+</div>
+</main>
+<script>
+let chats=[];
+let current=[];
+function render(){
+const chat=document.getElementById("chat");
+chat.innerHTML="";
+current.forEach(m=>{
+let div=document.createElement("div");
+div.className="message "+m.role;
+div.textContent=m.text;
+chat.appendChild(div);
+});
+chat.scrollTop=chat.scrollHeight;
+}
+function updateHistory(){
+const h=document.getElementById("history");
+h.innerHTML="";
+chats.forEach((c,i)=>{
+let d=document.createElement("div");
+d.className="history-item";
+d.textContent=c.title;
+d.onclick=()=>{current=c.messages;render()};
+h.appendChild(d);
+});
+}
+function sendMessage(){
+const input=document.getElementById("question");
+const text=input.value.trim();
+if(!text)return;
+document.getElementById("welcome")?.remove();
+current.push({role:"user",text});
+current.push({role:"bot",text:"Danke für deine Nachricht! Die echte KI-Verbindung wird noch eingerichtet. ☁️"});
+if(!chats.includes(current))chats.unshift({title:text.slice(0,30),messages:current});
+input.value="";
+render();
+updateHistory();
+}
+function newChat(){
+current=[];
+document.getElementById("chat").innerHTML='<div class="welcome" id="welcome"><h1>Was kann ich für dich tun?</h1><p>Deine KI. Deine Möglichkeiten.</p></div>';
+}
+</script>
 </body>
 </html>
